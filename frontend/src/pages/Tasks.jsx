@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import client from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import "./Tasks.css";
 
 export default function Tasks() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState("medium");
+  const [dueDate, setDueDate] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -30,9 +32,15 @@ export default function Tasks() {
     e.preventDefault();
     if (!title.trim()) return;
 
-    await client.post("/tasks/", { title, priority });
+    const payload = { title, priority };
+    if (dueDate) {
+      payload.due_date = new Date(dueDate).toISOString();
+    }
+
+    await client.post("/tasks/", payload);
     setTitle("");
     setPriority("medium");
+    setDueDate("");
     loadTasks();
   }
 
@@ -46,24 +54,34 @@ export default function Tasks() {
     loadTasks();
   }
 
-  if (loading) return <p style={{ textAlign: "center", marginTop: 60 }}>Loading tasks...</p>;
+  function formatDueDate(dueDateStr) {
+    if (!dueDateStr) return null;
+    const date = new Date(dueDateStr);
+    return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+
+  if (loading) return <p className="empty-state">Loading tasks...</p>;
 
   return (
-    <div style={{ maxWidth: 500, margin: "40px auto", fontFamily: "sans-serif" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <div className="tasks-page">
+      <div className="tasks-header">
         <h1>My Tasks</h1>
-        <button onClick={logout}>Log out</button>
+        <button className="logout-btn" onClick={logout}>Log out</button>
       </div>
 
-      <form onSubmit={handleAddTask} style={{ display: "flex", gap: 8, marginBottom: 20 }}>
+      <form onSubmit={handleAddTask} className="add-task-form">
         <input
           type="text"
           placeholder="New task title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          style={{ flex: 1, padding: 8 }}
         />
-        <select value={priority} onChange={(e) => setPriority(e.target.value)} style={{ padding: 8 }}>
+        <input
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
+        />
+        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
@@ -71,38 +89,30 @@ export default function Tasks() {
         <button type="submit">Add</button>
       </form>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p className="auth-error">{error}</p>}
 
-      {tasks.length === 0 && <p>No tasks yet — add one above.</p>}
+      {tasks.length === 0 && <p className="empty-state">No tasks yet — add one above.</p>}
 
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="task-list">
         {tasks.map((task) => (
-          <li
-            key={task.id}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "10px 0",
-              borderBottom: "1px solid #ddd",
-            }}
-          >
+          <li key={task.id} className="task-item">
             <input
               type="checkbox"
               checked={task.completed}
               onChange={() => toggleComplete(task)}
             />
-            <span
-              style={{
-                flex: 1,
-                textDecoration: task.completed ? "line-through" : "none",
-                color: task.completed ? "#888" : "inherit",
-              }}
-            >
+            <span className={`task-title ${task.completed ? "completed" : ""}`}>
               {task.title}
             </span>
-            <span style={{ fontSize: 12, color: "#666" }}>{task.priority}</span>
-            <button onClick={() => deleteTask(task.id)}>Delete</button>
+            {task.due_date && (
+              <span className="task-due-date">{formatDueDate(task.due_date)}</span>
+            )}
+            <span className={`priority-badge priority-${task.priority}`}>
+              {task.priority}
+            </span>
+            <button className="delete-btn" onClick={() => deleteTask(task.id)}>
+              Delete
+            </button>
           </li>
         ))}
       </ul>
