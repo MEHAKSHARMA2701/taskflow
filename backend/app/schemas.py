@@ -32,6 +32,7 @@ class TaskCreate(BaseModel):
     description: str | None = None
     priority: Priority = Priority.medium
     due_date: datetime | None = None
+    category: str | None = None
 
 
 class TaskUpdate(BaseModel):
@@ -40,6 +41,7 @@ class TaskUpdate(BaseModel):
     priority: Priority | None = None
     completed: bool | None = None
     due_date: datetime | None = None
+    category: str | None = None
 
 
 class TaskOut(BaseModel):
@@ -52,3 +54,4 @@ class TaskOut(BaseModel):
     completed: bool
     due_date: datetime | None
     created_at: datetime
+    category: str | None

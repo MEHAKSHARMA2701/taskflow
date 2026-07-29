@@ -37,6 +37,7 @@ class Task(Base):
     priority: Mapped[Priority] = mapped_column(Enum(Priority), default=Priority.medium)
     completed: Mapped[bool] = mapped_column(Boolean, default=False)
     due_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    category: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=lambda: datetime.now(timezone.utc)
     )

@@ -128,3 +128,22 @@
   background: #fee2e2;
   color: #b91c1c;
 }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar input, .toolbar select {
+  flex: 1;
+  min-width: 120px;
+}
+
+.category-badge {
+  font-size: 11px;
+  background: #e0e7ff;
+  color: #4338ca;
+  padding: 3px 8px;
+  border-radius: 999px;
+}

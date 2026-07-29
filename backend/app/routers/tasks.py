@@ -1,6 +1,7 @@
-"""CRUD endpoints for tasks, scoped to the authenticated user."""
+"""CRUD endpoints for tasks, scoped to the authenticated user, with search/filter/sort/stats."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
@@ -24,13 +25,64 @@ def _get_owned_task(task_id: int, db: Session, user: models.User) -> models.Task
 @router.get("/", response_model=list[schemas.TaskOut])
 def list_tasks(
     completed: bool | None = None,
+    category: str | None = None,
+    search: str | None = None,
+    sort_by: str = "created_at",
+    order: str = "desc",
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
 ):
     query = db.query(models.Task).filter(models.Task.owner_id == current_user.id)
+
     if completed is not None:
         query = query.filter(models.Task.completed == completed)
-    return query.order_by(models.Task.created_at.desc()).all()
+    if category:
+        query = query.filter(models.Task.category == category)
+    if search:
+        query = query.filter(models.Task.title.ilike(f"%{search}%"))
+
+    sort_column = {
+        "created_at": models.Task.created_at,
+        "due_date": models.Task.due_date,
+        "priority": models.Task.priority,
+        "title": models.Task.title,
+    }.get(sort_by, models.Task.created_at)
+
+    query = query.order_by(sort_column.asc() if order == "asc" else sort_column.desc())
+
+    return query.all()
+
+
+@router.get("/stats")
+def get_stats(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    base = db.query(models.Task).filter(models.Task.owner_id == current_user.id)
+
+    total = base.count()
+    completed = base.filter(models.Task.completed == True).count()  # noqa: E712
+    pending = total - completed
+
+    priority_counts = (
+        db.query(models.Task.priority, func.count(models.Task.id))
+        .filter(models.Task.owner_id == current_user.id)
+        .group_by(models.Task.priority)
+        .all()
+    )
+    by_priority = {priority.value: count for priority, count in priority_counts}
+    for level in ("low", "medium", "high"):
+        by_priority.setdefault(level, 0)
+
+    completion_rate = round((completed / total) * 100, 1) if total else 0.0
+
+    return {
+        "total": total,
+        "completed": completed,
+        "pending": pending,
+        "completion_rate": completion_rate,
+        "by_priority": by_priority,
+    }
 
 
 @router.post("/", response_model=schemas.TaskOut, status_code=status.HTTP_201_CREATED)

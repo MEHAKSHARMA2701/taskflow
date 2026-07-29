@@ -3,6 +3,7 @@ import { useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Tasks from "./pages/Tasks";
+import Dashboard from "./pages/Dashboard";
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -19,6 +20,14 @@ export default function App() {
         element={
           <PrivateRoute>
             <Tasks />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <Dashboard />
           </PrivateRoute>
         }
       />
