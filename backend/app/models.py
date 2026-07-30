@@ -14,6 +14,11 @@ class Priority(str, enum.Enum):
     medium = "medium"
     high = "high"
 
+class Status(str, enum.Enum):
+    todo = "todo"
+    in_progress = "in_progress"
+    done = "done"
+
 
 class User(Base):
     __tablename__ = "users"
@@ -36,6 +41,7 @@ class Task(Base):
     description: Mapped[str | None] = mapped_column(String, nullable=True)
     priority: Mapped[Priority] = mapped_column(Enum(Priority), default=Priority.medium)
     completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[Status] = mapped_column(Enum(Status), default=Status.todo)
     due_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     category: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[datetime] = mapped_column(

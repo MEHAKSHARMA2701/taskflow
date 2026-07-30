@@ -3,8 +3,7 @@
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr
-
-from .models import Priority
+from .models import Priority, Status
 
 
 # ---- User ----
@@ -33,6 +32,7 @@ class TaskCreate(BaseModel):
     priority: Priority = Priority.medium
     due_date: datetime | None = None
     category: str | None = None
+    status: Status = Status.todo
 
 
 class TaskUpdate(BaseModel):
@@ -42,7 +42,7 @@ class TaskUpdate(BaseModel):
     completed: bool | None = None
     due_date: datetime | None = None
     category: str | None = None
-
+    status: Status | None = None
 
 class TaskOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -55,3 +55,4 @@ class TaskOut(BaseModel):
     due_date: datetime | None
     created_at: datetime
     category: str | None
+    status: Status
