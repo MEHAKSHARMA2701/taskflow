@@ -1,0 +1,68 @@
+.kanban-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kanban-column {
+  background: #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 300px;
+  transition: background 0.15s ease;
+}
+
+.kanban-column.drag-over {
+  background: #d1d5db;
+}
+
+.kanban-column h3 {
+  margin: 4px 8px 12px;
+  font-size: 14px;
+  color: #374151;
+  display: flex;
+  justify-content: space-between;
+}
+
+.kanban-column h3 .count {
+  background: white;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.kanban-card {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+}
+
+.kanban-card.dragging {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.kanban-card-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.kanban-card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}

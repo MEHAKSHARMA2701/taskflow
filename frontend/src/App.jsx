@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Tasks from "./pages/Tasks";
 import Dashboard from "./pages/Dashboard";
+import Kanban from "./pages/Kanban";
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -28,6 +29,14 @@ export default function App() {
         element={
           <PrivateRoute>
             <Dashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/board"
+        element={
+          <PrivateRoute>
+            <Kanban />
           </PrivateRoute>
         }
       />

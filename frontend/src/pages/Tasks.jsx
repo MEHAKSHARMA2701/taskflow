@@ -79,6 +79,7 @@ export default function Tasks() {
       <div className="tasks-header">
         <h1>My Tasks</h1>
         <div style={{ display: "flex", gap: 8 }}>
+          <Link to="/board" className="nav-link-btn">Board</Link>
           <Link to="/dashboard" className="nav-link-btn">Dashboard</Link>
           <button className="logout-btn" onClick={logout}>Log out</button>
         </div>
