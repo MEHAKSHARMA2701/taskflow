@@ -6,6 +6,9 @@ import Counter from "../components/Counter";
 import Spotlight from "../components/Spotlight";
 import Particles from "../components/Particles";
 import ThemeToggle from "../components/ThemeToggle";
+import FloatingShapes from "../components/FloatingShapes";
+import TechMarquee from "../components/TechMarquee";
+import Scene3D from "../components/Scene3D";
 
 const FEATURES = [
   {
@@ -90,12 +93,16 @@ export default function Landing() {
       </nav>
 
       {/* Hero */}
-      <section className="relative px-6 pt-16 pb-24 max-w-6xl mx-auto">
+     <section className="relative px-6 pt-16 pb-24 max-w-6xl mx-auto">
+        <div className="absolute inset-0 -top-20 h-[700px]">
+          <Scene3D />
+        </div>
         <div className="absolute inset-0 -top-20 h-[600px] bg-grid bg-grid-fade bg-grid-animated pointer-events-none" />
         <Particles count={12} />
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-300/30 dark:bg-brand-700/20 rounded-full blur-3xl animate-blob" />
-        <div className="absolute top-20 right-1/4 w-96 h-96 bg-indigo-300/30 dark:bg-indigo-800/20 rounded-full blur-3xl animate-blob-delay" />
-        <div className="absolute bottom-0 left-1/3 w-72 h-72 bg-purple-300/20 dark:bg-purple-800/10 rounded-full blur-3xl animate-blob" style={{ animationDelay: "1.5s" }} />
+        <FloatingShapes />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-400/50 dark:bg-brand-700/30 rounded-full blur-3xl animate-blob" />
+        <div className="absolute top-20 right-1/4 w-96 h-96 bg-indigo-400/50 dark:bg-indigo-800/30 rounded-full blur-3xl animate-blob-delay" />
+        <div className="absolute bottom-0 left-1/3 w-72 h-72 bg-purple-400/40 dark:bg-purple-800/20 rounded-full blur-3xl animate-blob" style={{ animationDelay: "1.5s" }} />
         <div className="absolute inset-0 -top-20 h-[600px] bg-noise mix-blend-overlay pointer-events-none" />
 
         <div className="relative text-center animate-fade-in-up">
@@ -153,7 +160,7 @@ export default function Landing() {
           </TiltCard>
         </div>
       </section>
-
+        <TechMarquee />
       {/* Stats */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <ScrollReveal>

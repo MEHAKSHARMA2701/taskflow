@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import client from "../api/client";
 import AppNavbar from "../components/AppNavbar";
 import { TaskSkeletonList } from "../components/Skeleton";
+import Particles from "../components/Particles";
+import TiltCard from "../components/TiltCard";
 
 const PRIORITY_STYLES = {
   low: "bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
@@ -81,58 +83,68 @@ export default function Tasks() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
+      <div className="absolute inset-0 bg-grid bg-grid-fade opacity-40 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-300/20 dark:bg-brand-700/10 rounded-full blur-3xl animate-blob pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-300/20 dark:bg-indigo-800/10 rounded-full blur-3xl animate-blob-delay pointer-events-none" />
+      <Particles count={6} />
+
       <AppNavbar />
 
-      <div className="max-w-3xl mx-auto px-6 py-8">
-        <div className="mb-6">
+      <div className="relative max-w-3xl mx-auto px-6 py-8">
+        <div className="mb-6 animate-fade-in-up">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Tasks</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {tasks.length} {tasks.length === 1 ? "task" : "tasks"} matching your filters
           </p>
         </div>
 
-        {/* Add task form */}
-        <form
-          onSubmit={handleAddTask}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm mb-6 flex flex-wrap gap-2"
+        {/* Add task form with gradient border */}
+        <div
+          className="relative p-[1.5px] rounded-2xl bg-gradient-to-r from-brand-300 via-purple-300 to-indigo-300 dark:from-brand-700 dark:via-purple-700 dark:to-indigo-700 mb-6 animate-fade-in-up shadow-lg shadow-brand-100/50 dark:shadow-none"
+          style={{ animationDelay: "0.1s" }}
         >
-          <input
-            type="text"
-            placeholder="New task title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="flex-[2] min-w-[160px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-          <input
-            type="text"
-            placeholder="Category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="flex-1 min-w-[120px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-            className="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-          <select
-            value={priority}
-            onChange={(e) => setPriority(e.target.value)}
-            className="flex-1 min-w-[110px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          <form
+            onSubmit={handleAddTask}
+            className="bg-white dark:bg-slate-900 rounded-2xl p-4 flex flex-wrap gap-2"
           >
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>
-          <button
-            type="submit"
-            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-sm shadow-brand-600/20"
-          >
-            Add
-          </button>
-        </form>
+            <input
+              type="text"
+              placeholder="New task title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="flex-[2] min-w-[160px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <input
+              type="text"
+              placeholder="Category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="flex-1 min-w-[120px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              className="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+              className="flex-1 min-w-[110px] px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button
+              type="submit"
+              className="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-sm shadow-brand-600/20"
+            >
+              Add
+            </button>
+          </form>
+        </div>
 
         {/* Toolbar */}
         <div className="flex flex-wrap gap-2 mb-6">
@@ -195,46 +207,51 @@ export default function Tasks() {
 
         {!loading && tasks.length > 0 && (
           <ul className="space-y-2">
-            {tasks.map((task) => (
-              <li
+            {tasks.map((task, index) => (
+              <TiltCard
                 key={task.id}
-                className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 flex items-center gap-3 hover:shadow-md hover:border-brand-200 dark:hover:border-brand-800 transition-all"
+                className="animate-fade-in-up"
+                style={{ animationDelay: `${index * 60}ms` }}
               >
-                <input
-                  type="checkbox"
-                  checked={task.completed}
-                  onChange={() => toggleComplete(task)}
-                  className="w-4.5 h-4.5 accent-brand-600 cursor-pointer"
-                />
-                <span
-                  className={`flex-1 text-sm ${
-                    task.completed
-                      ? "line-through text-slate-400 dark:text-slate-600"
-                      : "text-slate-800 dark:text-slate-100"
-                  }`}
+                <li
+                  className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 flex items-center gap-3 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_8px_20px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.3)] hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-[0_4px_12px_rgba(79,70,229,0.15),0_12px_28px_-6px_rgba(79,70,229,0.15)] transition-all duration-200"
                 >
-                  {task.title}
-                </span>
-                {task.category && (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                    {task.category}
+                  <input
+                    type="checkbox"
+                    checked={task.completed}
+                    onChange={() => toggleComplete(task)}
+                    className="w-4.5 h-4.5 accent-brand-600 cursor-pointer"
+                  />
+                  <span
+                    className={`flex-1 text-sm ${
+                      task.completed
+                        ? "line-through text-slate-400 dark:text-slate-600"
+                        : "text-slate-800 dark:text-slate-100"
+                    }`}
+                  >
+                    {task.title}
                   </span>
-                )}
-                {task.due_date && (
-                  <span className="text-xs text-slate-400 dark:text-slate-500">
-                    {formatDueDate(task.due_date)}
+                  {task.category && (
+                    <span className="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      {task.category}
+                    </span>
+                  )}
+                  {task.due_date && (
+                    <span className="text-xs text-slate-400 dark:text-slate-500">
+                      {formatDueDate(task.due_date)}
+                    </span>
+                  )}
+                  <span className={`text-xs font-semibold uppercase px-2.5 py-1 rounded-full ${PRIORITY_STYLES[task.priority]}`}>
+                    {task.priority}
                   </span>
-                )}
-                <span className={`text-xs font-semibold uppercase px-2.5 py-1 rounded-full ${PRIORITY_STYLES[task.priority]}`}>
-                  {task.priority}
-                </span>
-                <button
-                  onClick={() => deleteTask(task.id)}
-                  className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 px-2 py-1 rounded-md text-sm transition"
-                >
-                  Delete
-                </button>
-              </li>
+                  <button
+                    onClick={() => deleteTask(task.id)}
+                    className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 px-2 py-1 rounded-md text-sm transition"
+                  >
+                    Delete
+                  </button>
+                </li>
+              </TiltCard>
             ))}
           </ul>
         )}

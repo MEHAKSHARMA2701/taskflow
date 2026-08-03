@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export default function TiltCard({ children, className = "" }) {
+export default function TiltCard({ children, className = "", style = {} }) {
   const ref = useRef(null);
   const [transform, setTransform] = useState("");
 
@@ -32,7 +32,7 @@ export default function TiltCard({ children, className = "" }) {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ transform, transition: "transform 0.15s ease-out" }}
+      style={{ ...style, transform, transition: "transform 0.15s ease-out" }}
       className={className}
     >
       {children}
