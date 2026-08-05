@@ -1,16 +1,93 @@
-# React + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Organize your work. Ship what matters.**
 
-Currently, two official plugins are available:
+TaskFlow is a full-stack task management app with a Kanban board, list view, and live analytics dashboard — built to explore a complete production workflow: authentication, testing, containerization, CI/CD, and deployment.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔗 **Live demo:** https://taskflow-git-main-mehak-sharma.vercel.app
+📡 **API:** https://taskflow-ecct.onrender.com/docs
 
-## React Compiler
+> Note: the backend is hosted on Render's free tier, which spins down after inactivity. The first request after idle can take 30–50 seconds to wake up — that's expected, not a bug.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🔐 **JWT authentication** — secure signup/login, protected routes
+- 📋 **List view** — quick task CRUD with priority tags
+- 🗂️ **Kanban board** — drag-and-drop task management across status columns
+- 📊 **Dashboard analytics** — live charts for completion rate and tasks by priority
+- 🌗 **Dark mode** — theme toggle with persisted preference
+- 📱 **Fully responsive** — tested across mobile, tablet, and desktop
+- ✨ **Polished UI** — 3D tilt effects, particle backgrounds, scroll reveals, skeleton loaders
+
+## Tech Stack
+
+**Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Recharts
+**Backend:** FastAPI, SQLAlchemy, SQLite, JWT (python-jose), Passlib/bcrypt
+**Testing:** Pytest (backend), 12+ unit/integration tests
+**DevOps:** Docker, Docker Compose, GitHub Actions CI
+**Deployment:** Render (backend), Vercel (frontend)
+
+## Architecture
+┌─────────────────┐ HTTPS ┌──────────────────┐
+│ React (Vite) │ ─────────────────────▶│ FastAPI │
+│ Vercel │◀───────────────────── │ Render │
+└─────────────────┘ JSON + JWT └──────────────────┘
+│
+▼
+┌──────────────┐
+│ SQLite │
+└──────────────┘
+## Screenshots
+
+<!-- Add screenshots here, e.g.: -->
+<!-- ![Dashboard](./docs/screenshots/dashboard.png) -->
+<!-- ![Kanban Board](./docs/screenshots/kanban.png) -->
+
+## Running Locally
+
+### With Docker (recommended)
+
+```bash
+git clone https://github.com/MEHAKSHARMA2701/taskflow.git
+cd taskflow
+docker-compose up --build
+```
+Frontend: http://localhost:5173
+Backend: http://localhost:8000
+
+### Manual setup
+
+**Backend**
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate       # Windows
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+**Frontend**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Running Tests
+
+```bash
+cd backend
+pytest
+```
+
+CI runs this automatically on every push via GitHub Actions — see the badge below.
+
+## CI Status
+
+![CI](https://github.com/MEHAKSHARMA2701/taskflow/actions/workflows/ci.yml/badge.svg)
+
+## License
+
+MIT
