@@ -6,6 +6,7 @@ import Register from "./pages/Register";
 import Tasks from "./pages/Tasks";
 import Dashboard from "./pages/Dashboard";
 import Kanban from "./pages/Kanban";
+import NotFound from "./pages/NotFound";
 
 function PrivateRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -42,7 +43,7 @@ export default function App() {
           </PrivateRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

@@ -11,10 +11,15 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="TaskFlow API", version="0.1.0")
 
-# Allow the React frontend (running on a different port) to call this API during development.
+# Allow the React frontend (local dev + deployed Vercel app) to call this API.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://taskflow-mehak.vercel.app",  # replace with your actual Vercel URL once deployed
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",  # covers preview deployments too
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
