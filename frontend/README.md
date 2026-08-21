@@ -30,20 +30,30 @@ TaskFlow is a full-stack task management app with a Kanban board, list view, and
 **Deployment:** Render (backend), Vercel (frontend)
 
 ## Architecture
-┌─────────────────┐ HTTPS ┌──────────────────┐
+┌───────────────────┐ HTTPS ┌──────────────────┐
 │ React (Vite) │ ─────────────────────▶│ FastAPI │
 │ Vercel │◀───────────────────── │ Render │
-└─────────────────┘ JSON + JWT └──────────────────┘
+└───────────────────┘ JSON + JWT └──────────────────┘
 │
 ▼
 ┌──────────────┐
 │ SQLite │
 └──────────────┘
+
+
 ## Screenshots
 
-<!-- Add screenshots here, e.g.: -->
-<!-- ![Dashboard](./docs/screenshots/dashboard.png) -->
-<!-- ![Kanban Board](./docs/screenshots/kanban.png) -->
+**Landing Page**
+![Landing](./docs/screenshots/landing.png)
+
+**List View**
+![Tasks](./docs/screenshots/tasks.png)
+
+**Kanban Board**
+![Kanban Board](./docs/screenshots/kanban.png)
+
+**Dashboard**
+![Dashboard](./docs/screenshots/dashboard.png)
 
 ## Running Locally
 
@@ -54,6 +64,7 @@ git clone https://github.com/MEHAKSHARMA2701/taskflow.git
 cd taskflow
 docker-compose up --build
 ```
+
 Frontend: http://localhost:5173
 Backend: http://localhost:8000
 
