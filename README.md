@@ -45,6 +45,12 @@ TaskFlow is a full-stack task management app with a Kanban board, list view, and
 **Landing Page**
 ![Landing](./docs/screenshots/landing.png)
 
+**Features Section**
+![Features](./docs/screenshots/features.png)
+
+**How It Works**
+![How It Works](./docs/screenshots/howitworks.png)
+
 **List View**
 ![Tasks](./docs/screenshots/tasks.png)
 
